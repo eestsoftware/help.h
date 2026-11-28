@@ -1,4 +1,8 @@
-// help.h -- v0.1.0 -- simple help output formatting tool - public domain - Silenceman, Nov 2026
+// help.h -- v0.1.1 -- simple help output formatting tool - public domain - Silenceman, Nov 2026
+//
+// History:
+//     0.1.1 fix warnings and bugs
+//     0.1.0 first public release
 //
 // USAGE
 // 
@@ -42,18 +46,18 @@
 // But for a simpler usecase, you can do something like this:
 // 
 //  From <getopt.h>:
-//  const struct option options[] = {    // This is the program's arg options (Put a \ at the end of each line to cancel out the linebreak)
-//	{"help"			, no_argument, 0,	'h'},\
-//	{"a"			, no_argument, 0,	'a'},\
-//	{"b"			, required_argument, 0,	'b'},\
-//	{0, 0, 0, 0},\
+//  const struct option options[] = {    // This is the program's arg options
+//	{"help"			, no_argument, 0,	'h'},
+//	{"a"			, no_argument, 0,	'a'},
+//	{"b"			, required_argument, 0,	'b'},
+//	{0, 0, 0, 0},
 //  };
 //
 //   const struct desc_information arg_desc[] = {     // Description for each argument
-//     { "Print a help menu.",  OPTION, "", 'h'},\
-//     { "Print the letter A.", OPTION, "", 'a'},\
-//     { "Print the letter B alongside something else.", OPTION, "<SOMETHING ELSE>", 'b'},\
-//     {0, 0, 0, 0},\ // Don't forget the terminating sentinel!
+//     { "Print a help menu.",  OPTION, "", 'h'},
+//     { "Print the letter A.", OPTION, "", 'a'},
+//     { "Print the letter B alongside something else.", OPTION, "<SOMETHING ELSE>", 'b'},
+//     {0, 0, 0, 0}, // Don't forget the terminating sentinel!
 //   };
 // struct desc_information is: { Description, TYPE, Argument Name, (Option Flag Character|NULL)
 //  
@@ -68,21 +72,21 @@
 // MORE EXAMPLES
 //
 //   A header can be defined in the desc_information array like this:
-//      {"Commands:", HEADER},\
+//      {"Commands:", HEADER},
 //
 //     You can have a header without color by using the NULL argument with "NOCOL"
-//        {"Commands:", HEADER, "NOCOL"},\
+//        {"Commands:", HEADER, "NOCOL"},
 //     This is useful if you want a signature at the bottom of your program, or something like that.
 //
 //
 //   A custom option can be defined like this:
-//      {"Option Description", CUSTOM, "Option Title:"},\
+//      {"Option Description", CUSTOM, "Option Title:"},
 //
 //      Note the fact that it appears reversed, due to the description always coming first. (TODO:: MAYBE change that?)
 //
 //   A "command" can be defined like this:
-//      {0, <NUM>, "WRAP"},\
-//      {0, <NUM>, "OFFS"},\
+//      {0, <NUM>, "WRAP"},
+//      {0, <NUM>, "OFFS"},
 //
 //   OFFS changes the offset between the option title and the description.
 //   WRAP changes the maximum length of the description before it wraps.
@@ -133,9 +137,7 @@ enum opt_override {
     HEADING, OPTION, CUSTOM
 };
 
-static void print_help(const struct desc_information* opt_descs, const struct option* options, char *prog_name, char *usage_override);
-
-const static struct option* get_option_from_char(const struct option* options, char opt_char);
+void print_help(const struct desc_information* opt_descs, const struct option* options, char *prog_name, char *usage_override);
 
 #endif // HELP_H_
 
@@ -143,7 +145,7 @@ const static struct option* get_option_from_char(const struct option* options, c
 
 #ifdef HELP_IMPLEMENTATION
 
-static void print_help(const struct desc_information* opt_descs, const struct option* options, char *prog_name, char* usage_override) {
+void print_help(const struct desc_information* opt_descs, const struct option* options, char *prog_name, char* usage_override) {
     if (prog_name != NULL) {
 	if (usage_override == NULL) usage_override = "[OPTIONS]";
 

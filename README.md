@@ -1,6 +1,7 @@
 # help.h
 
-Very simple header-only library for formatting CLI help output. Taken and made more extensible from [one of my previous projects](https://github.com/eestsoftware/titris).
+Very simple header-only library for formatting CLI help output. Meant to be used with GNU's `getopt.h`, but it is not required.
+Taken and made more extensible from [one of my previous projects](https://github.com/eestsoftware/titris).
 Extensive documentation found in the comment inside of the [help.h](./help.h) file.
 
 ## Quick Start

@@ -96,7 +96,6 @@
 //
 // I don't know if I like this, and this MMaaay be subject to change later. We'll see.
 
-
 #ifndef HELP_H_
 #define HELP_H_
 
@@ -157,16 +156,15 @@ void print_help(const struct desc_information* opt_descs, const struct option* o
 	HELP_COLOR_HEADING		"Options:" HELP_COLOR_RESET "\n"\
 	, prog_name, usage_override);
     }
-    //dsc is seperate for description category formatting
+
     int whitespace_offset = 30;
     int max_line_len = 70;
-    for (int dsc = 0; dsc < MAX_DESC; ++i, ++dsc) { 
+    for (int dsc = 0; dsc < MAX_DESC; ++dsc) { 
 	if (opt_descs[dsc].desc == NULL && opt_descs[dsc].arg_name == NULL) break; // Sentinel terminated
 
         if (opt_descs[dsc].desc == NULL) {
 	    if (strncmp(opt_descs[dsc].arg_name, "OFFS", 5) == 0) whitespace_offset = opt_descs[dsc].is_opt;
 	    if (strncmp(opt_descs[dsc].arg_name, "WRAP", 5) == 0) max_line_len = opt_descs[dsc].is_opt;
-	    --i;
 	    continue;
 	}
 
@@ -176,7 +174,6 @@ void print_help(const struct desc_information* opt_descs, const struct option* o
 	int is_no_col = opt_descs[dsc].arg_name != NULL && strncmp(opt_descs[dsc].arg_name, "NOCOL", 6) == 0;
 	if (opt_descs[dsc].is_opt == HEADING) {
 	    printf("%s%s" HELP_COLOR_RESET "\n", is_no_col ? HELP_COLOR_RESET : HELP_COLOR_HEADING, splitDesc);
-	    --i;
 	    free(splitDesc);
 	    continue;
 	} else if (opt_descs[dsc].is_opt == CUSTOM) { // Custom text formatted like an option.

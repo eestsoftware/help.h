@@ -96,6 +96,7 @@
 //
 // I don't know if I like this, and this MMaaay be subject to change later. We'll see.
 
+
 #ifndef HELP_H_
 #define HELP_H_
 
@@ -138,6 +139,7 @@ enum opt_override {
 };
 
 void print_help(const struct desc_information* opt_descs, const struct option* options, char *prog_name, char *usage_override);
+static const struct option* get_option_from_char(const struct option* options, char opt_char);
 
 #endif // HELP_H_
 
@@ -158,7 +160,7 @@ void print_help(const struct desc_information* opt_descs, const struct option* o
     //dsc is seperate for description category formatting
     int whitespace_offset = 30;
     int max_line_len = 70;
-    for (int i = 0, dsc = 0; dsc < MAX_DESC; ++i, ++dsc) { 
+    for (int dsc = 0; dsc < MAX_DESC; ++i, ++dsc) { 
 	if (opt_descs[dsc].desc == NULL && opt_descs[dsc].arg_name == NULL) break; // Sentinel terminated
 
         if (opt_descs[dsc].desc == NULL) {
@@ -193,7 +195,7 @@ void print_help(const struct desc_information* opt_descs, const struct option* o
 	}
 	int whitespace_offset_offset = (opt_descs[dsc].is_opt == OPTION ? strlen(opt_descs[dsc].arg_name) : 0);
 	if (whitespace_offset <= 0) whitespace_offset = 0;
-	for (; wspace < whitespace_offset - whitespace_offset_offset; ++wspace) printf(" ");
+	for (; (int)wspace < whitespace_offset - whitespace_offset_offset; ++wspace) printf(" ");
 	printf(HELP_COLOR_DESC);
 	size_t dLen = strlen(splitDesc);
 	int lineBreak = 0;
@@ -205,7 +207,7 @@ void print_help(const struct desc_information* opt_descs, const struct option* o
 	int break_point_done = 0;
 	#endif//WRAP_ON_ANYCHAR
 
-	for (size_t j = 0; dLen >= max_line_len && j < dLen; ++j, ++lineBreak) {
+	for (size_t j = 0; (int)dLen >= max_line_len && j < dLen; ++j, ++lineBreak) {
 	    #ifdef WRAP_ON_ANY_CHAR
 	    if (lineBreak < max_line_len) continue;
 	    break_points[break_point_idx] = j;
@@ -225,7 +227,7 @@ void print_help(const struct desc_information* opt_descs, const struct option* o
 	    if (splitDesc[j] == '\n') {
 	    #endif//WRAP_ON_ANYCHAR
 		printf("\n"); // instead of padding the string by insreting, do this BS
-		for (size_t wspace = 0; wspace < whitespace_offset; ++wspace) printf(" ");
+		for (size_t wspace = 0; (int)wspace < whitespace_offset; ++wspace) printf(" ");
 		continue;
 	    }
 	    printf("%c", splitDesc[j]);
@@ -235,7 +237,7 @@ void print_help(const struct desc_information* opt_descs, const struct option* o
     }
 }
 
-const static struct option* get_option_from_char(const struct option* options, char opt_char) {
+static const struct option* get_option_from_char(const struct option* options, char opt_char) {
     const struct option *ret_opt = NULL;
     for (int i = 0; i < MAX_DESC; ++i) {
         if (options[i].name == NULL) break; //use the sentinel
